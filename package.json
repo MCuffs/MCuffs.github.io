@@ -6,7 +6,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "film": "node tools/stageshow/film.mjs"
+    "film": "node tools/stageshow/film.mjs",
+    "cms:update": "node tools/cms/update.mjs"
   },
   "dependencies": {
     "lucide-react": "0.468.0",

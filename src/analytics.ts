@@ -83,7 +83,7 @@ export function initAnalytics() {
   const ua = navigator.userAgent || ''
   const autoSignal = navigator.webdriver
     ? 'webdriver'
-    : /headless|bot|crawl|spider|lighthouse|preview/i.test(ua)
+    : /headless|bot|crawl|spider|lighthouse|preview|claude\//i.test(ua)
       ? 'ua'
       : /iphone|android.*mobile/i.test(ua) && Math.max(screen.width, screen.height) >= 1600
         ? '화면 크기 불일치'

@@ -12,6 +12,7 @@ export default defineConfig({
         main: 'index.html',
         planning: 'planning/index.html',
         ax: 'ax/index.html',
+        cms: 'cms/index.html',
       },
     },
   },

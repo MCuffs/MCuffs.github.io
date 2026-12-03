@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <title>404 Not Found</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --surface: #ffffff;
+        --ground: #f6f7f9;
+        --ink: #121418;
+        --ink-2: #5d6470;
+        --ink-3: #8b919c;
+        --line: #e7e8ec;
+        --series-1: #257de0;
+        --series-2: #f47230;
+        --font: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; }
+      body { background: #fff; color: #000; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+
+      /* 잠긴 상태: 없는 페이지처럼 보인다 */
+      .nf { padding: 48px 24px; text-align: center; }
+      .nf h1 { font-size: 28px; font-weight: 600; margin: 0 0 12px; }
+      .nf p { font-size: 15px; color: #555; margin: 0; }
+      .nf-key { position: fixed; inset: 0; width: 100%; height: 100%; opacity: 0; border: 0; padding: 0; background: transparent; color: transparent; caret-color: transparent; cursor: default; font-size: 16px; }
+
+      /* 열린 상태 */
+      body.on { background: var(--ground); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 32px 24px 64px; }
+      .head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+      .head h1 { font-size: 22px; font-weight: 700; margin: 0 0 4px; letter-spacing: -0.01em; }
+      .head p { font-size: 13px; color: var(--ink-2); margin: 0; }
+      .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+      .seg { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 2px; }
+      .seg button { font: inherit; font-size: 13px; color: var(--ink-2); background: transparent; border: 0; border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+      .seg button[aria-pressed='true'] { background: var(--ink); color: #fff; }
+      .check { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-2); cursor: pointer; }
+      .warn { font-size: 13px; color: var(--ink); background: #fff6e0; border: 1px solid #f0dca6; border-radius: 8px; padding: 10px 12px; margin-bottom: 16px; }
+
+      .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+      .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px 20px; min-width: 0; }
+      .card.wide { grid-column: 1 / -1; }
+      .card h2 { font-size: 14px; font-weight: 600; margin: 0 0 2px; }
+      .card .sub { font-size: 12px; color: var(--ink-3); margin: 0 0 14px; }
+      .empty { font-size: 13px; color: var(--ink-3); padding: 12px 0 4px; }
+
+      .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+      .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; }
+      .kpi span { display: block; font-size: 12px; color: var(--ink-2); margin-bottom: 6px; }
+      .kpi b { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+      .kpi small { font-size: 13px; font-weight: 500; color: var(--ink-2); margin-left: 3px; }
+
+      .legend { display: flex; gap: 16px; font-size: 12px; color: var(--ink-2); margin-bottom: 8px; }
+      .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+      .chart { position: relative; }
+      .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+      .chart text { font-family: var(--font); font-size: 11px; fill: var(--ink-3); }
+
+      .bars { display: grid; gap: 10px; }
+      .bar { display: grid; grid-template-columns: minmax(0, 38%) minmax(0, 1fr) auto; align-items: center; gap: 12px; font-size: 13px; }
+      .bar .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .bar .name em { font-style: normal; color: var(--ink-3); margin-left: 6px; font-size: 12px; }
+      .bar .track { height: 10px; }
+      .bar .fill { display: block; height: 10px; min-width: 2px; background: var(--series-1); border-radius: 0 4px 4px 0; }
+      .bar .num { font-variant-numeric: tabular-nums; font-weight: 600; min-width: 28px; text-align: right; }
+      .bar .num small { font-weight: 400; color: var(--ink-3); margin-left: 6px; font-size: 12px; }
+
+      table { width: 100%; border-collapse: collapse; font-size: 13px; }
+      th { text-align: left; font-weight: 500; font-size: 12px; color: var(--ink-3); padding: 0 12px 8px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+      td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+      tr:last-child td { border-bottom: 0; }
+      td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .scroll { overflow-x: auto; }
+
+      .tip { position: fixed; z-index: 10; pointer-events: none; background: var(--ink); color: #fff; font-family: var(--font); font-size: 12px; line-height: 1.5; padding: 6px 9px; border-radius: 6px; white-space: nowrap; opacity: 0; transition: opacity 0.08s; }
+      .tip.show { opacity: 1; }
+      .foot { font-size: 12px; color: var(--ink-3); margin-top: 20px; line-height: 1.6; }
+
+      @media (max-width: 760px) {
+        .wrap { padding: 20px 16px 48px; }
+        .grid { grid-template-columns: minmax(0, 1fr); }
+        .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+        .kpi b { font-size: 24px; }
+        .bar { grid-template-columns: minmax(0, 42%) minmax(0, 1fr) auto; gap: 8px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="nf" id="nf">
+      <h1>404 Not Found</h1>
+      <p>The requested page could not be found.</p>
+      <input class="nf-key" id="key" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="" autofocus />
+    </div>
+
+    <script type="module">
+      const bytes = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0))
+
+      async function unlock(pass) {
+        const res = await fetch('/cms/data.json', { cache: 'no-store' })
+        if (!res.ok) return null
+        const box = await res.json()
+        const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey'])
+        const key = await crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt: bytes(box.s), iterations: box.n, hash: 'SHA-256' },
+          base,
+          { name: 'AES-GCM', length: 256 },
+          false,
+          ['decrypt'],
+        )
+        const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(box.i) }, key, bytes(box.d))
+        return JSON.parse(new TextDecoder().decode(plain))
+      }
+
+      const input = document.getElementById('key')
+      let busy = false
+      input.addEventListener('keydown', async (event) => {
+        if (event.key !== 'Enter' || busy) return
+        const pass = input.value
+        input.value = ''
+        if (!pass) return
+        busy = true
+        try {
+          const data = await unlock(pass)
+          if (data) start(data)
+        } catch {
+          /* 틀리면 아무 반응도 하지 않는다 */
+        }
+        busy = false
+      })
+      document.addEventListener('pointerdown', () => {
+        if (document.getElementById('key')) input.focus()
+      })
+
+      // ───────── 여기부터 열린 뒤의 화면 ─────────
+      const SECTION = { hero: '첫 화면', clients: '고객사 로고', work: '하는 일', planning: '제품 기획', projects: '프로젝트', talks: '발표 · 대회', career: '경력' }
+      const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
+      const num = (n) => n.toLocaleString('ko-KR')
+      const kstDate = (offsetDays = 0) => new Date(Date.now() + 9 * 3600000 - offsetDays * 86400000).toISOString().slice(0, 10)
+      const uniq = (list, pick) => new Set(list.map(pick)).size
+
+      function tally(list, keyOf, valueOf) {
+        const map = new Map()
+        for (const row of list) {
+          const key = keyOf(row)
+          if (!key) continue
+          if (!map.has(key)) map.set(key, [])
+          map.get(key).push(row)
+        }
+        return [...map.entries()].map(([label, group]) => ({ label, value: valueOf(group), group })).sort((a, b) => b.value - a.value)
+      }
+
+      function seconds(total) {
+        if (!total) return ['0', '초']
+        if (total < 60) return [String(Math.round(total)), '초']
+        return [`${Math.floor(total / 60)}분 ${Math.round(total % 60)}`, '초']
+      }
+
+      function barList(items, unit, shareBase) {
+        if (!items.length) return '<p class="empty">이 기간에 기록이 없습니다.</p>'
+        const max = Math.max(...items.map((i) => i.value))
+        return `<div class="bars">${items
+          .map((i) => {
+            const share = shareBase ? Math.round((i.value / shareBase) * 100) : null
+            const tip = `${i.label}${i.hint ? ` · ${i.hint}` : ''}: ${num(i.value)}${unit}${share !== null ? ` (${share}%)` : ''}`
+            return `<div class="bar" data-tip="${esc(tip)}"><span class="name">${esc(i.label)}${i.hint ? `<em>${esc(i.hint)}</em>` : ''}</span><span class="track"><span class="fill" style="width:${(i.value / max) * 100}%"></span></span><span class="num">${num(i.value)}${share !== null ? `<small>${share}%</small>` : ''}</span></div>`
+          })
+          .join('')}</div>`
+      }
+
+      function trend(rows, period) {
+        // 오늘만 볼 때는 시간별, 그 밖에는 일별
+        const hourly = period === 1
+        const buckets = []
+        if (hourly) {
+          for (let h = 0; h < 24; h += 1) buckets.push({ key: String(h).padStart(2, '0'), label: `${h}시` })
+        } else {
+          for (let d = period - 1; d >= 0; d -= 1) {
+            const key = kstDate(d)
+            buckets.push({ key, label: `${Number(key.slice(5, 7))}/${Number(key.slice(8, 10))}` })
+          }
+        }
+        const keyOf = (r) => (hourly ? r.t.slice(11, 13) : r.t.slice(0, 10))
+        for (const b of buckets) {
+          const inside = rows.filter((r) => keyOf(r) === b.key)
+          b.visitors = uniq(inside, (r) => r.v)
+          b.views = inside.filter((r) => r.e === 'ta_pageview').length
+        }
+        const W = 1000
+        const H = 260
+        const pad = { l: 36, r: 16, t: 12, b: 28 }
+        const top = Math.max(4, ...buckets.map((b) => Math.max(b.visitors, b.views)))
+        const step = Math.ceil(top / 4)
+        const yMax = step * 4
+        const x = (i) => pad.l + ((W - pad.l - pad.r) * (buckets.length === 1 ? 0.5 : i / (buckets.length - 1)))
+        const y = (v) => pad.t + (H - pad.t - pad.b) * (1 - v / yMax)
+        const line = (pick) => buckets.map((b, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(pick(b)).toFixed(1)}`).join('')
+        const dots = (pick, color) =>
+          buckets.length <= 31 ? buckets.map((b, i) => `<circle cx="${x(i).toFixed(1)}" cy="${y(pick(b)).toFixed(1)}" r="4" fill="${color}" stroke="var(--surface)" stroke-width="2"/>`).join('') : ''
+        const every = Math.ceil(buckets.length / 8)
+        const grid = [0, 1, 2, 3, 4]
+          .map((k) => `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(step * k)}" y2="${y(step * k)}" stroke="var(--line)"/><text x="${pad.l - 8}" y="${y(step * k) + 4}" text-anchor="end">${step * k}</text>`)
+          .join('')
+        const labels = buckets.map((b, i) => (i % every === 0 || i === buckets.length - 1 ? `<text x="${x(i).toFixed(1)}" y="${H - 8}" text-anchor="middle">${b.label}</text>` : '')).join('')
+        const band = (W - pad.l - pad.r) / Math.max(1, buckets.length - 1)
+        const hits = buckets
+          .map((b, i) => `<rect x="${(x(i) - band / 2).toFixed(1)}" y="${pad.t}" width="${band.toFixed(1)}" height="${H - pad.t - pad.b}" fill="transparent" data-x="${x(i).toFixed(1)}" data-tip="${esc(`${b.label} · 방문자 ${num(b.visitors)}명 · 페이지 조회 ${num(b.views)}회`)}"/>`)
+          .join('')
+        return `<div class="legend"><span><i style="background:var(--series-1)"></i>방문자 수</span><span><i style="background:var(--series-2)"></i>페이지 조회 수</span></div>
+          <div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${hourly ? '시간별' : '일별'} 방문자 수와 페이지 조회 수">
+            ${grid}${labels}
+            <line id="cross" y1="${pad.t}" y2="${H - pad.b}" stroke="var(--ink-3)" stroke-dasharray="3 3" visibility="hidden"/>
+            <path d="${line((b) => b.views)}" fill="none" stroke="var(--series-2)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+            <path d="${line((b) => b.visitors)}" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+            ${dots((b) => b.views, 'var(--series-2)')}${dots((b) => b.visitors, 'var(--series-1)')}
+            ${hits}
+          </svg></div>`
+      }
+
+      function render(data, state) {
+        const from = kstDate(state.period - 1)
+        const rows = data.rows.filter((r) => r.t.slice(0, 10) >= from && (state.auto || !r.a))
+        const autoCount = data.rows.filter((r) => r.t.slice(0, 10) >= from && r.a).length
+        const views = rows.filter((r) => r.e === 'ta_pageview')
+        const visitors = uniq(rows, (r) => r.v)
+        const sessions = uniq(rows, (r) => r.s)
+
+        const stay = new Map()
+        for (const r of rows) if (r.e === 'ta_page_hide') stay.set(r.s, (stay.get(r.s) || 0) + (r.d || 0))
+        const [stayValue, stayUnit] = seconds(stay.size ? [...stay.values()].reduce((a, b) => a + b, 0) / stay.size : 0)
+
+        const byVisitors = (group) => uniq(group, (r) => r.v)
+        const pages = tally(views, (r) => r.p, byVisitors).map((i) => ({ ...i, hint: `조회 ${num(i.group.length)}회` }))
+        const sources = tally(views, (r) => r.r, byVisitors)
+        const devices = tally(views, (r) => [r.pl, r.os].filter(Boolean).join(' · '), byVisitors)
+        const countries = tally(views, (r) => r.c, byVisitors)
+        const mainVisitors = uniq(views.filter((r) => r.p === '메인'), (r) => r.v)
+        const reach = tally(rows.filter((r) => r.e === 'section_view'), (r) => r.x, byVisitors)
+          .sort((a, b) => (a.group[0].o || 0) - (b.group[0].o || 0))
+          .map((i) => ({ ...i, label: SECTION[i.label] || i.label }))
+        const tabs = tally(rows.filter((r) => r.e === 'tab_view'), (r) => `${r.p}\u0000${r.x}`, byVisitors).map((i) => ({ ...i, label: i.label.split('\u0000')[1], hint: i.label.split('\u0000')[0] }))
+        const moves = tally(rows.filter((r) => r.e === 'page_link_click'), (r) => `${r.x}\u0000${r.y}`, (g) => g.length).map((i) => ({ ...i, label: i.label.split('\u0000')[1] || '(글자 없음)', hint: i.label.split('\u0000')[0] }))
+        const outs = tally(rows.filter((r) => r.e === 'outbound_click'), (r) => `${r.x}\u0000${r.y}`, (g) => g.length).map((i) => ({ ...i, label: i.label.split('\u0000')[1], hint: i.label.split('\u0000')[0] }))
+
+        const visits = tally(rows, (r) => `s${r.s}`, (g) => g.length)
+          .map((i) => {
+            const g = i.group
+            const first = g[0]
+            const seenPages = [...new Set(g.filter((r) => r.e === 'ta_pageview').map((r) => r.p))]
+            const deepest = g.filter((r) => r.e === 'section_view').sort((a, b) => (b.o || 0) - (a.o || 0))[0]
+            const clicks = g.filter((r) => r.e === 'page_link_click' || r.e === 'outbound_click').map((r) => r.y || r.x)
+            return { t: first.t, c: first.c, device: [first.pl, first.os].filter(Boolean).join(' · '), r: first.r, pages: seenPages.join(', '), deepest: deepest ? SECTION[deepest.x] || deepest.x : '', clicks: clicks.join(', '), a: first.a }
+          })
+          .sort((a, b) => (a.t < b.t ? 1 : -1))
+          .slice(0, 20)
+
+        const periods = [
+          [1, '오늘'],
+          [7, '7일'],
+          [30, '30일'],
+          [90, '90일'],
+        ]
+        document.getElementById('app').innerHTML = `
+          <div class="wrap">
+            <div class="head">
+              <div><h1>방문 통계</h1><p>mcuffs.github.io · 데이터 기준 ${esc(data.generated.slice(0, 16))} (한국 시간)</p></div>
+              <div class="filters">
+                <div class="seg" role="group" aria-label="기간">${periods.map(([v, l]) => `<button type="button" data-period="${v}" aria-pressed="${state.period === v}">${l}</button>`).join('')}</div>
+                <label class="check"><input type="checkbox" id="auto" ${state.auto ? 'checked' : ''}/>자동 접속 포함${autoCount ? ` (${num(autoCount)}건)` : ''}</label>
+              </div>
+            </div>
+            ${data.includesLocal ? '<p class="warn">로컬 테스트 기록이 섞인 확인용 데이터입니다.</p>' : ''}
+            <div class="kpis">
+              <div class="kpi"><span>방문자 수</span><b>${num(visitors)}</b><small>명</small></div>
+              <div class="kpi"><span>방문 횟수</span><b>${num(sessions)}</b><small>회</small></div>
+              <div class="kpi"><span>페이지 조회 수</span><b>${num(views.length)}</b><small>회</small></div>
+              <div class="kpi"><span>방문당 머문 시간</span><b>${stayValue}</b><small>${stayUnit}</small></div>
+            </div>
+            <div class="grid">
+              <section class="card wide"><h2>${state.period === 1 ? '시간별' : '일별'} 방문 추이</h2><p class="sub">방문자는 같은 브라우저를 한 명으로 셉니다.</p>${trend(rows, state.period)}</section>
+              <section class="card"><h2>페이지별 방문자</h2><p class="sub">메인과 상세 페이지 2개</p>${barList(pages, '명', visitors)}</section>
+              <section class="card"><h2>유입 경로</h2><p class="sub">처음 들어온 경로 기준 방문자 수</p>${barList(sources, '명', visitors)}</section>
+              <section class="card"><h2>기기</h2><p class="sub">화면 종류와 운영체제별 방문자 수</p>${barList(devices, '명', visitors)}</section>
+              <section class="card"><h2>국가</h2><p class="sub">접속 국가별 방문자 수</p>${barList(countries, '명', visitors)}</section>
+              <section class="card"><h2>메인 구역별 도달</h2><p class="sub">각 구역까지 내려 본 방문자 수 · 비율은 메인 방문자 대비</p>${barList(reach, '명', mainVisitors)}</section>
+              <section class="card"><h2>상세 페이지 탭 조회</h2><p class="sub">탭을 열어 본 방문자 수</p>${barList(tabs, '명')}</section>
+              <section class="card"><h2>상세 페이지로 이동한 클릭</h2><p class="sub">메인에서 누른 카드·링크별 클릭 수</p>${barList(moves, '회')}</section>
+              <section class="card"><h2>바깥 링크 클릭</h2><p class="sub">GitHub · LinkedIn · 기사</p>${barList(outs, '회')}</section>
+              <section class="card wide"><h2>최근 방문</h2><p class="sub">최근 20회</p>${
+                visits.length
+                  ? `<div class="scroll"><table><thead><tr><th>시각</th><th>국가</th><th>기기</th><th>유입 경로</th><th>본 페이지</th><th>가장 아래 구역</th><th>누른 링크</th></tr></thead><tbody>${visits
+                      .map((v) => `<tr><td class="n">${esc(v.t.slice(5, 16))}${v.a ? ' · 자동' : ''}</td><td>${esc(v.c)}</td><td>${esc(v.device)}</td><td>${esc(v.r)}</td><td>${esc(v.pages)}</td><td>${esc(v.deepest)}</td><td>${esc(v.clicks)}</td></tr>`)
+                      .join('')}</tbody></table></div>`
+                  : '<p class="empty">이 기간에 기록이 없습니다.</p>'
+              }</section>
+            </div>
+            <p class="foot">최근 ${data.days}일 기록까지 담겨 있습니다. 숫자는 데이터를 다시 만들어 올릴 때 바뀝니다. 로컬 테스트 접속은 빠져 있고, 자동 접속(봇)은 위의 선택을 켜야 포함됩니다.</p>
+          </div>`
+      }
+
+      function start(data) {
+        const state = { period: 7, auto: false }
+        document.title = '방문 통계'
+        document.body.className = 'on'
+        document.body.innerHTML = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" /><div id="app"></div><div class="tip" id="tip"></div>'
+        const app = document.getElementById('app')
+        const tip = document.getElementById('tip')
+        render(data, state)
+
+        app.addEventListener('click', (event) => {
+          const button = event.target.closest('[data-period]')
+          if (!button) return
+          state.period = Number(button.dataset.period)
+          render(data, state)
+        })
+        app.addEventListener('change', (event) => {
+          if (event.target.id !== 'auto') return
+          state.auto = event.target.checked
+          render(data, state)
+        })
+        // 막대·추이 위에 올리면 값을 보여 준다
+        app.addEventListener('pointermove', (event) => {
+          const mark = event.target.closest('[data-tip]')
+          const cross = document.getElementById('cross')
+          if (!mark) {
+            tip.classList.remove('show')
+            if (cross) cross.setAttribute('visibility', 'hidden')
+            return
+          }
+          tip.textContent = mark.dataset.tip
+          tip.classList.add('show')
+          const width = tip.offsetWidth
+          tip.style.left = `${Math.max(8, Math.min(window.innerWidth - width - 8, event.clientX + 12))}px`
+          tip.style.top = `${Math.max(8, event.clientY - 36)}px`
+          if (cross) {
+            if (mark.dataset.x) {
+              cross.setAttribute('x1', mark.dataset.x)
+              cross.setAttribute('x2', mark.dataset.x)
+              cross.setAttribute('visibility', 'visible')
+            } else cross.setAttribute('visibility', 'hidden')
+          }
+        })
+        app.addEventListener('pointerleave', () => tip.classList.remove('show'))
+      }
+    </script>
+  </body>
+</html>
