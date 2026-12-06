@@ -36,5 +36,24 @@
   .chatpage,.chatcomposer { width:calc(100% - 32px); }
 }
 .chat-typed { white-space: pre-line; }
-.chat-typed i { display:inline-block; height:1em; width:2px; margin-left:2px; vertical-align:-.12em; background:var(--accent); }
+
 .chat-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.strengths { margin:24px 0; border-top:1px solid var(--line); padding-top:20px; }
+.strengths figcaption { font-weight:700; }
+.strengths-body { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.2fr); gap:18px; align-items:center; }
+.strengths svg { width:100%; max-width:340px; justify-self:center; }
+.strengths text { font:600 13px var(--font); fill:var(--ink-2); }
+.strengths dl { margin:12px 0; display:grid; gap:9px; }
+.strengths dt { font-size:14px; font-weight:700; }
+.strengths dd { font-size:14px; color:var(--ink-2); }
+@media(max-width:850px){ .strengths-body { grid-template-columns:1fr; gap:0; } }
+
+.chat-word { visibility:hidden; }
+.chat-word.shown { visibility:visible; }
+@media (prefers-reduced-motion: no-preference) {
+  .chat-word.shown { animation: chat-ink 240ms ease-out both; }
+  .chatintro nav, .chatturn > a, .chatquestion { animation: chat-arrive 350ms ease-out both; }
+  .chatintro .strengths { animation: chat-arrive 480ms 120ms ease-out both; }
+  @keyframes chat-ink { from { opacity:0; } to { opacity:1; } }
+  @keyframes chat-arrive { from { opacity:0; transform:translateY(3px); } to { opacity:1; transform:none; } }
+}
