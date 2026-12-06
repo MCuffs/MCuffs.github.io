@@ -1011,3 +1011,35 @@ figure {
     padding-top: 72px;
   }
 }
+
+.welcome {
+  min-height: 100svh;
+  padding: clamp(46px, 12vh, 128px) var(--gutter) 40px;
+  border-bottom: 1px solid var(--line);
+}
+.welcome-thread { max-width: 800px; margin-inline: auto; }
+.welcome-sender { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 15px; }
+.welcome-sender span {
+  display: grid; place-items: center; width: 36px; height: 36px;
+  border-radius: 12px; background: var(--accent); color: white; font-weight: 800;
+}
+.welcome-messages { display: grid; justify-items: start; gap: 8px; margin: 14px 0 0 46px; }
+.welcome-messages > * {
+  background: #f1f3f7; border-radius: 4px 20px 20px; padding: 14px 20px;
+  max-width: 32em; line-height: 1.55;
+}
+.welcome-messages h1 { font-size: clamp(28px, 4vw, 46px); letter-spacing: -.035em; }
+.welcome-messages p { white-space: pre-line; font-size: clamp(16px, 2vw, 19px); color: var(--ink-2); }
+.welcome-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0 46px; }
+.welcome-links a {
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px;
+  border: 1px solid var(--line); border-radius: 999px; font-size: 15px; font-weight: 600;
+}
+.welcome-links a:is(:hover,:focus-visible) { border-color: var(--accent); background: #f3f6ff; text-decoration: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .welcome-messages > *, .welcome-links { animation: welcome-in .24s ease-out both; }
+  @keyframes welcome-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+}
+@media (max-width: 600px) {
+  .welcome-messages, .welcome-links { margin-left: 0; }
+}.pf-media__thumb img[src$="devfest-incheon.webp"] { object-position: center 20%; }

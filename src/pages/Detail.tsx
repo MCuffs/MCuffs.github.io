@@ -69,7 +69,7 @@ export default function Detail({
     <>
       <header className="pf-top">
         <div className="pf-wrap pf-top__in">
-          <a className="pf-top__name" href="/">
+          <a className="pf-top__name" href="/portfolio/">
             정민수
           </a>
           <nav className="pf-top__nav pf-top__nav--detail">
@@ -79,7 +79,7 @@ export default function Detail({
             <a href="/ax/" aria-current={current === 'ax' ? 'page' : undefined}>
               AX 프로젝트
             </a>
-            <a href="/">메인</a>
+            <a href="/portfolio/">메인</a>
           </nav>
         </div>
       </header>

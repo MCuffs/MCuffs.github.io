@@ -1,5 +1,4 @@
 import AgentAnswer from './stages/AgentAnswer'
-import ShufflaStudio from './stages/ShufflaStudio'
 import ProjectHub from './stages/ProjectHub'
 import { PLANNING_TABS } from './pages/Planning'
 
@@ -48,19 +47,11 @@ const LOGOS = [
   { name: '메이크스타', src: '/images/logos/makestar.svg', w: 104 },
 ]
 
-const OTHER: { name: string; desc: string; href?: string; link?: string }[] = [
-  { name: 'Engage Guide', desc: '운영 모듈·구성 센터 도입용 학습 자료와 시뮬레이터', href: 'https://mcuffs.github.io/engageguide/', link: '사이트' },
-  { name: 'TikTok Live Crawler', desc: '방송 중인 스트리머 ID 수집기 (Python·Playwright)', href: `${GITHUB}/tiktok`, link: 'GitHub' },
-  { name: 'Retro Tetris', desc: '브라우저 게임 데모', href: 'https://mcuffs.github.io/retro-tetris-demo/', link: '사이트' },
-  { name: '릴리스 노트 자동화', desc: '제품 위키의 변경을 매일 4개 언어 릴리스 노트로 정리하는 파이프라인 (릴리스 44건·변경 170건, MCP 서버 포함)' },
-  { name: '대시보드 설계 스킬', desc: '질문을 분석 모델로 옮기는 매핑 12종과 업종별 청사진 5종을 담은 에이전트 스킬' },
-]
-
 type Media = { when?: string; title: string; where: string; href?: string; img?: string; label?: string; credit?: string }
 
 const MEDIA: Media[] = [
-  { when: '2026.12', title: 'Activate Your Insights — 데이터로 설계하는 앱 성과 극대화 전략', where: 'TikTok × ThinkingAI 세미나 (예정)', label: 'TikTok × ThinkingAI' },
-  { when: '2026.11', title: 'Agent로 비즈니스를 성장시키기 위한 준비물 3가지', where: 'DevFest 인천 2026', label: 'DevFest 인천 2026' },
+  { when: '2026.12', title: 'Activate Your Insights — 데이터로 설계하는 앱 성과 극대화 전략', where: 'TikTok × ThinkingAI 세미나', img: '/images/media/tiktok-thinkingai.webp' },
+  { when: '2026.12', title: 'Agent로 비즈니스를 성장시키기 위한 준비물 3가지', where: 'DevFest 인천 2026 (예정)', img: '/images/media/devfest-incheon.webp', href: 'https://gdg.community.dev/events/details/google-gdg-incheon-presents-devfest-incheon-2026/' },
   { when: '2026.10', title: 'AI 시대, 데과부로 살아남기', where: '수원대학교 데이터과학부 졸업생 특강', img: '/images/media/talk-lecture.jpg' },
   { when: '2026.05', title: "AX는 데이터부터…씽킹AI의 '캠페인 자동화'", where: 'CMTS 2026 커머스마케팅 대전 발표 · 블로터 기사', href: 'https://www.bloter.net/news/articleView.html?idxno=660823', img: '/images/media/talk-cmts.jpg', credit: '사진 블로터' },
   { when: '2025.11', title: 'A Paradigm Shift in User Analytics — 유저 분석의 세대 교체', where: 'ThinkingData Summit 2025 발표 · 게임포커스 기사', href: 'https://gamefocus.co.kr/detail.php?number=170983', img: '/images/media/talk-tds.jpg', credit: '사진 게임포커스' },
@@ -144,11 +135,11 @@ function MediaList({ items }: { items: Media[] }) {
   )
 }
 
-function Illustration({ children, note = '설명용 일러스트 · 실제 제품 화면이 아닙니다' }: { children: React.ReactNode; note?: string }) {
+function Illustration({ children, note }: { children: React.ReactNode; note?: string }) {
   return (
     <figure className="pf-figure">
       {children}
-      <figcaption className="pf-figure__note">{note}</figcaption>
+      {note && <figcaption className="pf-figure__note">{note}</figcaption>}
     </figure>
   )
 }
@@ -164,6 +155,7 @@ export default function App() {
           <nav className="pf-top__nav">
             <a href="#work">하는 일</a>
             <a href="#planning">제품 기획</a>
+            <a href="#strategy">사업 전략</a>
             <a href="#projects">프로젝트</a>
             <a href="#talks">발표</a>
             <a href="#career">경력</a>
@@ -173,14 +165,13 @@ export default function App() {
       </header>
 
       <main id="top">
-        <section className="pf-wrap pf-hero">
+        <section id="perspective" className="pf-wrap pf-hero">
           <div className="pf-hero__copy">
             <p className="pf-eyebrow">AI Solution Engineer · ThinkingAI</p>
-            <h1 className="pf-hero__name">
+            <h2 className="pf-hero__name">
               정민수 <span>Minsu Jung</span>
-            </h1>
-            <p className="pf-hero__lede">기업의 AI·데이터 도입 프로젝트를 과제 정의부터 PoC, 구축, 정착까지 이끕니다.</p>
-            <p className="pf-hero__sub">게임·식품·커머스·콘텐츠 기업의 프로젝트를 리드하고, 현장에서 찾은 요구를 제품 기획으로 옮기며, 고객용 AI 에이전트를 직접 만듭니다. 사이드 프로젝트로 AI 카드뉴스 SaaS를 만들어 운영했습니다.</p>
+            </h2>
+            <p className="pf-hero__lede">제가 관심을 두는 순간은 도입한 기술이 누군가의 일하는 방식을 바꾸는 때입니다. 그래서 과제를 정의하고 구축하는 일부터, 현업에서 직접 쓸 수 있도록 교육하는 일까지 맡아왔습니다.</p>
             <div className="pf-links">
               <Ext href={GITHUB}>GitHub</Ext>
               <Ext href={LINKEDIN}>LinkedIn</Ext>
@@ -248,10 +239,26 @@ export default function App() {
           </ul>
         </section>
 
+        <section id="strategy" className="pf-wrap pf-section" aria-labelledby="strategy-title">
+          <div className="pf-head">
+            <h2 id="strategy-title">사업 전략</h2>
+          </div>
+          <dl className="pf-work__list">
+            <div className="pf-work__item">
+              <dt>ThinkingAI · 한국 AX 사업의 확장 방향</dt>
+              <dd>게임·식품·교육·커머스 기업의 업무와 데이터 환경을 진단해 AI 적용 과제를 찾았습니다. 한국 AI·AX 시장의 변화를 분석하고, 조직을 어떻게 구성하고 어떤 산업으로 확장할지 경영진에 보고했습니다.</dd>
+            </div>
+            <div className="pf-work__item">
+              <dt>뱅크몰 · 금융 제휴 확대</dt>
+              <dd>전략사업부에서 제휴 성과를 분석해 삼성카드·현대카드·현대캐피탈까지 금융 제휴를 확대했습니다. 신청 전환은 26% 증가했습니다.</dd>
+            </div>
+          </dl>
+        </section>
+
         <section id="projects" className="pf-wrap pf-section">
           <div className="pf-head">
             <p className="pf-eyebrow">프로젝트</p>
-            <h2>만든 것들</h2>
+            <h2>대표 프로젝트</h2>
           </div>
 
           <article className="pf-feature pf-feature--text">
@@ -303,28 +310,6 @@ export default function App() {
             </div>
           </article>
 
-          <article className="pf-feature pf-feature--stage">
-            <div className="pf-feature__demo">
-              <Illustration note="설명용 일러스트 · 서비스는 2026년 10월 종료">
-                <ShufflaStudio />
-              </Illustration>
-            </div>
-            <div className="pf-feature__copy">
-              <p className="pf-meta">사이드 프로젝트 · 2026.01 – 2026.07</p>
-              <h3>Shuffla — AI 카드뉴스 SaaS</h3>
-              <p>브랜드 주소와 요청 한 줄로 SNS 카드뉴스를 만들고 편집하는 서비스를 혼자 만들고 운영했습니다.</p>
-              <ul>
-                <li>LLM·이미지 생성 파이프라인, 브랜드 메모리와 템플릿</li>
-                <li>요금제·결제·사용량 분석까지 운영 기능 구현</li>
-                <li>생성 품질과 응답 시간·운영 비용 사이를 조정</li>
-              </ul>
-              <p className="pf-tech">Next.js · Supabase · Puppeteer</p>
-              <div className="pf-links pf-links--small">
-                <Ext href={`${GITHUB}/snsagent`}>GitHub</Ext>
-              </div>
-            </div>
-          </article>
-
           <article className="pf-feature pf-feature--stage pf-feature--flip">
             <div className="pf-feature__demo">
               <Illustration>
@@ -345,18 +330,6 @@ export default function App() {
           </article>
 
 
-          <div className="pf-others">
-            <h3 className="pf-others__title">그 밖의 프로젝트</h3>
-            <ul className="pf-rows">
-              {OTHER.map((o) => (
-                <li key={o.name} className="pf-row">
-                  <span className="pf-row__name">{o.name}</span>
-                  <span className="pf-row__desc">{o.desc}</span>
-                  {o.href ? <Ext href={o.href}>{o.link}</Ext> : <span className="pf-row__none">사내 도구</span>}
-                </li>
-              ))}
-            </ul>
-          </div>
         </section>
 
         <section id="talks" className="pf-wrap pf-section">
