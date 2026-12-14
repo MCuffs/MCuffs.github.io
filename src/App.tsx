@@ -51,7 +51,7 @@ type Media = { when?: string; title: string; where: string; href?: string; img?:
 
 const MEDIA: Media[] = [
   { when: '2026.12', title: 'Activate Your Insights — 데이터로 설계하는 앱 성과 극대화 전략', where: 'TikTok × ThinkingAI 세미나', img: '/images/media/tiktok-thinkingai.webp' },
-  { when: '2026.12', title: 'Agent로 비즈니스를 성장시키기 위한 준비물 3가지', where: 'DevFest 인천 2026 (예정)', img: '/images/media/devfest-incheon.webp', href: 'https://gdg.community.dev/events/details/google-gdg-incheon-presents-devfest-incheon-2026/' },
+  { when: '2026.12', title: 'Agent로 비즈니스를 성장시키기 위한 준비물 3가지', where: 'DevFest 인천 2026', img: '/images/media/devfest-incheon.webp', href: 'https://gdg.community.dev/events/details/google-gdg-incheon-presents-devfest-incheon-2026/' },
   { when: '2026.10', title: 'AI 시대, 데과부로 살아남기', where: '수원대학교 데이터과학부 졸업생 특강', img: '/images/media/talk-lecture.jpg' },
   { when: '2026.05', title: "AX는 데이터부터…씽킹AI의 '캠페인 자동화'", where: 'CMTS 2026 커머스마케팅 대전 발표 · 블로터 기사', href: 'https://www.bloter.net/news/articleView.html?idxno=660823', img: '/images/media/talk-cmts.jpg', credit: '사진 블로터' },
   { when: '2025.11', title: 'A Paradigm Shift in User Analytics — 유저 분석의 세대 교체', where: 'ThinkingData Summit 2025 발표 · 게임포커스 기사', href: 'https://gamefocus.co.kr/detail.php?number=170983', img: '/images/media/talk-tds.jpg', credit: '사진 게임포커스' },
@@ -253,6 +253,45 @@ export default function App() {
               <dd>전략사업부에서 제휴 성과를 분석해 삼성카드·현대카드·현대캐피탈까지 금융 제휴를 확대했습니다. 신청 전환은 26% 증가했습니다.</dd>
             </div>
           </dl>
+
+          <article className="pf-feature pf-feature--text">
+            <div className="pf-feature__copy">
+              <p className="pf-meta">ThinkingAI · 2026.12 · 사업 기획</p>
+              <h3>ThinkingAds — 행동 기반 광고 사업 전략</h3>
+              <p>고객사 앱에서 유저가 특정 행동을 한 직후에 외부 광고주의 광고를 띄우는 신사업을 기획했습니다. 인앱 팝업 기능을 구현하다가, 팝업이 뜨는 자리와 푸시가 나가는 순간이 그대로 광고 지면이 된다는 점에서 출발했습니다.</p>
+            </div>
+            <div className="pf-feature__copy">
+              <ul className="pf-feature__list">
+                <li>지면의 정의를 화면의 고정된 자리에서 행동이 일어난 순간으로 바꾸고, 기존 광고 매체와 6개 항목으로 비교</li>
+                <li>광고주, 매체사, 유저, 운영자 네 쪽이 거치는 6단계 거래 흐름과 수익 배분 구조 설계</li>
+                <li>원본 행동 데이터는 매체사 환경에 두고 노출·클릭·전환 수만 주고받는 데이터 경계 정의</li>
+                <li>미노출 그룹을 두어 광고가 매체사 본업의 결제와 리텐션에 주는 영향을 함께 측정</li>
+                <li>거래 한 건, 반복, 네트워크로 가는 3단계 시작 방법과 첫 거래에서 확인할 4가지 설정</li>
+                <li>기존 모듈과 수작업으로 시작해 제품으로 옮기는 범위 7개 항목과 화면 구조 설계</li>
+                <li>한국어·중국어 문서와 눌러 볼 수 있는 흐름 데모로 본사에 제안</li>
+              </ul>
+            </div>
+          </article>
+
+          <article className="pf-feature pf-feature--text">
+            <div className="pf-feature__copy">
+              <p className="pf-meta">ThinkingAI · 2026.11 – 12 · 사업 기획</p>
+              <h3>프로젝트형 신사업 로드맵</h3>
+              <p>모듈 라이선스를 팔고 교육한 뒤 빠지는 방식에서, 고객의 지표 하나를 프로젝트로 움직이고 고객이 스스로 반복하게 만든 뒤 빠지는 방식으로 옮기는 운영 체계를 설계해 한국 지사와 본사에 보고했습니다.</p>
+            </div>
+            <div className="pf-feature__copy">
+              <ul className="pf-feature__list">
+                <li>한국 시장 진단: 분석은 데이터 웨어하우스와 범용 AI로 대체되지만 CRM과 A/B 실험을 직접 만드는 기업은 거의 없다는 점을 근거로 방향 제시</li>
+                <li>판매 단위를 모듈에서 지표 하나를 움직이는 프로젝트와 이후 사용량으로 재정의</li>
+                <li>프로젝트 7단계: 선별, 정의, 계약, 부트캠프(3~5일), 운영과 검증(4~8주), 졸업, 확장</li>
+                <li>계약 전 1쪽 정의서 13개 항목: 결정권자, 약속 지표, 기준값, 대조군 비교 방법, 기한, 졸업 기준 등</li>
+                <li>역할 5개의 책임, 하지 않는 일, 평가 지표와 단계별 주도 역할 설계</li>
+                <li>지표 원칙: 매출 대신 매출 앞단의 행동 지표를 고르고, 검증에 필요한 유저 수를 계산해 가능한 고객만 선정</li>
+                <li>졸업 기준 4개와 개발 요청 대응 원칙(고객 전용 개발은 하지 않음) 정의</li>
+                <li>본사 검토 의견을 받아 「참여형 온보딩」으로 범위를 좁히고 1~3곳에서 먼저 시도하기로 합의</li>
+              </ul>
+            </div>
+          </article>
         </section>
 
         <section id="projects" className="pf-wrap pf-section">
@@ -289,6 +328,9 @@ export default function App() {
                 </li>
                 <li>
                   <a href="/ax/#webzenk">웹젠케이</a> — 구축형 분석 환경 온보딩, 트래킹 정책 설계
+                </li>
+                <li>
+                  <a href="/ax/#wemadeplay">위메이드플레이</a> — 신작 트래킹 정책, 출시 전 로그 검수, 대시보드 구성
                 </li>
               </ul>
             </div>
