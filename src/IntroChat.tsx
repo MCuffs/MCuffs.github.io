@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUp, ArrowUpRight, FolderOpen, MessageSquare, PanelLeft, Sparkles, SquarePen } from 'lucide-react'
-import Strengths from './Strengths'
 import './intro-chat.css'
 
 const topics = [
@@ -71,7 +70,7 @@ export default function IntroChat() {
       <header><button className="chat-toggle" aria-label="자료 목록" aria-expanded={menu} aria-controls="chat-navigation" onClick={() => setMenu(!menu)}><PanelLeft size={18}/></button><MessageSquare size={17}/><h1>정민수 지원자 소개</h1></header>
       <div className="chatflow"><div className="chatpage" role="log" aria-live="polite">
         <div className="chatby"><Sparkles size={17}/> 포트폴리오 AI</div>
-        <div className="chatintro"><TypedMessage key={session} text={'안녕하세요, 담당자님. 정민수 지원자를 소개해 드릴게요.\n\n정민수님은 AI/빅데이터 전문 실무자입니다. 고객과 함께 문제를 정의하고, 직접 구축한 뒤 실제 업무에 쓰일 때까지 교육을 맡아왔습니다.\n\n어떤 경험부터 살펴보시겠어요?'}>        <nav aria-label="포트폴리오 바로가기">{[topics[2], topics[0], topics[1], topics[5]].map(t => <a href={t.href} key={t.href}><FolderOpen size={16}/>{t.title}<ArrowUpRight size={15}/></a>)}</nav><Strengths /></TypedMessage></div>
+        <div className="chatintro"><TypedMessage key={session} text={'안녕하세요, 담당자님. 정민수 지원자를 소개해 드릴게요.\n\n정민수님은 AI/빅데이터 전문 실무자입니다. 고객과 함께 문제를 정의하고, 직접 구축한 뒤 실제 업무에 쓰일 때까지 교육을 맡아왔습니다.\n\n어떤 경험부터 살펴보시겠어요?'}>        <nav aria-label="포트폴리오 바로가기">{[topics[2], topics[0], topics[1], topics[5]].map(t => <a href={t.href} key={t.href}><FolderOpen size={16}/>{t.title}<ArrowUpRight size={15}/></a>)}</nav></TypedMessage></div>
         {turns.map(({question, topic}, i) => <div key={i} className="chatturn"><p className="chatquestion">{question}</p><div className="chatby"><Sparkles size={17}/> 포트폴리오 AI</div><TypedMessage text={topic?.answer ?? '포트폴리오에서 이 질문에 꼭 맞는 내용을 찾지 못했습니다. 제품 기획, 사업 전략, 프로젝트, 발표 또는 경력 중 어떤 경험이 궁금하신가요?'}>{topic && <a href={topic.href}>{topic.title} 보러가기 ↗</a>}</TypedMessage></div>)}
         <div ref={end}/>
       </div></div>
