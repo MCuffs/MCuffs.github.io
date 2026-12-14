@@ -130,7 +130,7 @@ export default function App() {
             <h2 className="pf-hero__name">
               정민수 <span>Minsu Jung</span>
             </h2>
-            <p className="pf-hero__lede">제가 관심을 두는 순간은 도입한 기술이 누군가의 일하는 방식을 바꾸는 때입니다. 그래서 과제를 정의하고 구축하는 일부터, 현업에서 직접 쓸 수 있도록 교육하는 일까지 맡아왔습니다.</p>
+            <p className="pf-hero__lede">저는 회사에 돈을 벌기 위해 업무를 진행합니다. 영업, 기획, 개발, 마케팅, 전략 모든 영역을 커버리지하며 매출을 일으키기 위한 최적의 전략을 세우며 목표를 달성해왔습니다.</p>
             <div className="pf-links">
               <Ext href={GITHUB}>GitHub</Ext>
               <Ext href={LINKEDIN}>LinkedIn</Ext>
