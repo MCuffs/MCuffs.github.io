@@ -15,7 +15,7 @@ declare global {
   }
 }
 
-const SECTION_ORDER: Record<string, number> = { hero: 1, clients: 2, work: 3, planning: 4, projects: 5, talks: 6, career: 7 }
+const SECTION_ORDER: Record<string, number> = { hero: 1, clients: 2, work: 3, planning: 4, projects: 5, talks: 6 }
 
 function pageName() {
   const path = window.location.pathname.replace(/\/+$/, '').replace(/\/index\.html$/, '')
@@ -131,7 +131,7 @@ export function initAnalytics() {
 
   // 구역 조회: 각 구역이 화면 가운데에 처음 들어올 때 한 번 (메인 페이지)
   if (page === '메인' && 'IntersectionObserver' in window) {
-    whenReady('#career', () => {
+    whenReady('#talks', () => {
       const nameOf = (el: Element) => el.id || (el.classList.contains('pf-trust') ? 'clients' : 'hero')
       const seen = new IntersectionObserver(
         (entries) => {
@@ -145,7 +145,7 @@ export function initAnalytics() {
         // 긴 구역도 잡히도록 구역이 화면 가운데 띠에 걸치는 순간을 본다
         { rootMargin: '-45% 0px -45% 0px', threshold: 0 },
       )
-      document.querySelectorAll('.pf-hero, .pf-trust, #work, #planning, #projects, #talks, #career').forEach((el) => seen.observe(el))
+      document.querySelectorAll('.pf-hero, .pf-trust, #work, #planning, #projects, #talks').forEach((el) => seen.observe(el))
     })
   }
 

@@ -8,7 +8,7 @@ import './styles.css'
 import { initAnalytics } from './analytics'
 
 const path = window.location.pathname.replace(/\/+$/, '').replace(/\/index\.html$/, '')
-if (!path && /^#(work|perspective|projects|strategy|planning|talks|career)$/.test(location.hash)) {
+if (!path && /^#(work|perspective|projects|strategy|planning|talks)$/.test(location.hash)) {
   location.replace('/portfolio/' + location.search + location.hash)
 }
 const Page = path.endsWith('/planning') ? Planning : path.endsWith('/ax') ? Ax : path === '/portfolio' ? App : IntroChat

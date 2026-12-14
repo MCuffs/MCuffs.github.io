@@ -58,46 +58,6 @@ const MEDIA: Media[] = [
   { title: '데이터 기반 CS로 일본 게임 시장 공략하다… ThinkingData, 일본 게임 세미나 성황리 마쳐', where: '한류신문 기사', href: 'http://m.hallyunews.net/bbs/board.php?bo_table=han_leisure&wr_id=1705&page=70', label: '한류신문' },
 ]
 
-const CAREER = [
-  {
-    when: '2025.01 – 현재',
-    org: 'ThinkingAI (ThinkingData Korea)',
-    role: 'AI Solution Engineer',
-    points: [
-      '기업 고객 프로젝트 40건 이상을 과제 정의부터 구축, 정착까지 리드',
-      'PoC 설계, 데이터 연동, 고객용 AI 에이전트 구축',
-      'AI 에이전트 성과 분석 신규 제품과 AI CRM 기능 20건 기획, 이메일 채널 출시 전 검수 총괄',
-      'AX 프로젝트 리드와 한국 시장 AX 사업 전략 보고',
-      '고객사 임직원 약 300명 교육',
-    ],
-  },
-  {
-    when: '2024.08 – 2024.12',
-    org: 'AIPIM',
-    role: 'AI Engineer · 제조 AI (약 40명 규모, 4인 제품팀)',
-    points: ['제조 문서에서 공정·산출 값을 뽑아 LCA(탄소발자국) 보고서를 채우는 LLM·RAG 생성기를 기획부터 구축까지 담당 (LangChain·LangGraph, FAISS·pgvector)'],
-  },
-  {
-    when: '2023.07 – 2024.04',
-    org: '뱅크몰',
-    role: '데이터 분석가 · 전략사업부',
-    points: [
-      '제휴 성과 분석으로 삼성카드·현대카드·현대캐피탈까지 금융 제휴 확대, 신청 전환 +26%',
-      '유료 신용 데이터를 공공 데이터로 바꾸는 이전·API 연동 설계, 이탈 −28%',
-      '데이터 기반 플랫폼 개편 PM, 가입 전환 +32.9%',
-    ],
-  },
-  {
-    when: '2023.03 – 2023.07',
-    org: 'GoGo F&D',
-    role: '머신러닝 엔지니어 인턴',
-    points: [
-      '이륜차 주행 데이터로 안전운전점수 모델(XGBoost·LightGBM)을 개발해 보험사에 납품',
-      '정부 지원 과제 제안서 7건 작성, 4건 선정. 이륜차 마이데이터 플랫폼의 협력 기관 6곳 조율',
-    ],
-  },
-]
-
 function Ext({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <a href={href} target="_blank" rel="noreferrer">
@@ -158,7 +118,6 @@ export default function App() {
             <a href="#strategy">사업 전략</a>
             <a href="#projects">프로젝트</a>
             <a href="#talks">발표</a>
-            <a href="#career">경력</a>
             <Ext href={GITHUB}>GitHub</Ext>
           </nav>
         </div>
@@ -395,49 +354,6 @@ export default function App() {
                 <span className="pf-row__desc" />
               </li>
             </ul>
-          </div>
-        </section>
-
-        <section id="career" className="pf-wrap pf-section">
-          <div className="pf-head">
-            <p className="pf-eyebrow">경력</p>
-            <h2>지나온 곳</h2>
-          </div>
-          <ol className="pf-career">
-            {CAREER.map((c) => (
-              <li key={c.org} className="pf-career__item">
-                <span className="pf-row__when">{c.when}</span>
-                <div>
-                  <p className="pf-career__org">
-                    {c.org} <span>{c.role}</span>
-                  </p>
-                  <ul>
-                    {c.points.map((p) => (
-                      <li key={p}>{p}</li>
-                    ))}
-                  </ul>
-                </div>
-              </li>
-            ))}
-          </ol>
-
-          <div className="pf-edu">
-            <div>
-              <h3>학력</h3>
-              <p>
-                수원대학교 데이터과학부 학사 (2018.03 – 2024.02)
-                <br />
-                논문: SNS 크롤링 기반 사건 지수화 (2022)
-              </p>
-            </div>
-            <div>
-              <h3>자격·교육</h3>
-              <p>SQLD (2024) · ADsP (2021) · LG CNS AI Genius 4기 (2022)</p>
-            </div>
-            <div>
-              <h3>언어</h3>
-              <p>한국어, 영어(업무에서 본사·해외 협력사와 매일 사용)</p>
-            </div>
           </div>
         </section>
       </main>
