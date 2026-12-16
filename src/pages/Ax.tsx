@@ -431,8 +431,7 @@ export default function Ax() {
   return (
     <Detail
       current="ax"
-      eyebrow="AX 프로젝트 리드"
-      title="고객사별로 맡은 일"
+      title="AX 프로젝트 리드"
       lede="ThinkingAI에서 리드한 엔터프라이즈 프로젝트의 대표 사례입니다. 과제를 정의하고, PoC 범위와 기준을 세우고, 연동과 검증, 교육, 본사 조율까지 맡았습니다."
       tabs={AX_TABS}
       note="금액과 계약 조건, 고객사 내부 정보는 싣지 않았습니다. 데모 수치는 모두 가상 데이터 기준입니다."

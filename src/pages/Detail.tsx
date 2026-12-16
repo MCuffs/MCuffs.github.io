@@ -33,7 +33,7 @@ export default function Detail({
   note,
   current,
 }: {
-  eyebrow: string
+  eyebrow?: string
   title: string
   lede: string
   tabs: Tab[]
@@ -86,7 +86,7 @@ export default function Detail({
 
       <main>
         <section className="pf-wrap pd-hero">
-          <p className="pf-eyebrow">{eyebrow}</p>
+          {eyebrow && <p className="pf-eyebrow">{eyebrow}</p>}
           <h1 className="pd-hero__title">{title}</h1>
           <p className="pd-hero__lede">{lede}</p>
         </section>
