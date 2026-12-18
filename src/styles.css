@@ -968,13 +968,6 @@ figure {
   max-height: 32px;
   height: auto;
   object-fit: contain;
-  filter: grayscale(1);
-  opacity: 0.55;
-  transition: filter 0.3s ease, opacity 0.3s ease;
-}
-.pf-marquee__track li:hover img {
-  filter: none;
-  opacity: 1;
 }
 @keyframes pf-marquee {
   to {
