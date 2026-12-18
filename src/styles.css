@@ -99,11 +99,21 @@ figure {
 /* 히어로 */
 .pf-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 640px);
-  gap: 56px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+  gap: 72px;
   align-items: center;
   padding-top: 72px;
   padding-bottom: 24px;
+}
+.pf-hero__photo {
+  margin: 0;
+}
+.pf-hero__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  background: var(--line);
 }
 .pf-eyebrow {
   color: var(--accent);
@@ -674,9 +684,11 @@ figure {
   .pf-feature--text .pf-feature__list {
     margin-top: 14px;
   }
-  .pf-hero__demo,
   .pf-feature__demo {
     max-width: 640px;
+  }
+  .pf-hero__photo {
+    max-width: 360px;
   }
   .pf-feature--flip {
     grid-template-columns: minmax(0, 1fr);

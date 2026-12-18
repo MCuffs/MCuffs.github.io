@@ -1,4 +1,3 @@
-import AgentAnswer from './stages/AgentAnswer'
 import ProjectHub from './stages/ProjectHub'
 import { PLANNING_TABS } from './pages/Planning'
 
@@ -136,11 +135,9 @@ export default function App() {
               <Ext href={LINKEDIN}>LinkedIn</Ext>
             </div>
           </div>
-          <div className="pf-hero__demo">
-            <Illustration>
-              <AgentAnswer />
-            </Illustration>
-          </div>
+          <figure className="pf-hero__photo">
+            <img src="/images/profile.webp" alt="정민수 프로필 사진" width={1236} height={1272} />
+          </figure>
         </section>
 
         <section className="pf-wrap pf-trust" aria-label="프로젝트를 리드한 고객사">
